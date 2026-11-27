@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solana Sentinel Agent | Autonomous Capital & Guardrail Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◎</text></svg>">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#070a12',
+              card: '#0d121f',
+              border: '#1e293b',
+              accent: '#38bdf8',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/25 selection:text-sky-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="border-b border-slate-800/80 bg-[#090e1a]/95 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <!-- Logo & Cluster -->
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-lg text-white shadow-md shadow-sky-500/20 border border-white/10">
+            ◎
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm tracking-tight text-white uppercase font-mono">SENTINEL AGENT</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-400 border border-sky-800/60 font-mono font-medium">OOBE RUNTIME</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Autonomous Capital & MultiHopper Router</p>
+          </div>
+        </div>
+
+        <!-- Status Pill Mobile -->
+        <div class="sm:hidden flex items-center gap-2">
+          <span id="agentStatusBadgeMobile" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-indicator"></span>
+            ACTIVE
+          </span>
+        </div>
+      </div>
+
+      <!-- Center Status & Controls -->
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+        <!-- Agent State Badge Desktop -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0d121f] border border-slate-800/80">
+          <span class="text-[11px] text-slate-400 font-mono">Status:</span>
+          <span id="agentStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-indicator"></span>
+            OPERATIONAL
+          </span>
+        </div>
+
+        <!-- Solana Network Indicator -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d121f] border border-slate-800/80 text-xs font-mono text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-teal-400 shadow-sm shadow-teal-400/50"></span>
+          <span>Solana Mainnet</span>
+        </div>
+
+        <!-- Emergency Kill Switch Button -->
+        <button id="btnEmergencyFreeze" class="px-3.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm shadow-rose-950/40">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          <span>Freeze Agent</span>
+        </button>
+
+        <!-- Connect Wallet Button -->
+        <button id="btnConnectWallet" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700/80 transition flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span id="walletLabel" class="font-mono text-[11px]">Sent7k...EwMa</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 flex-1 flex flex-col gap-6">
+
+    <!-- METRICS OVERVIEW ROW (Clean Rhythm & Uniform Height) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Total Vault TVL -->
+      <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium mb-3">
+          <span>Agent Vault Balance</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-900/60">+3.42% 24h</span>
+        </div>
+        <div class="text-2xl font-bold text-white tracking-tight tabular-nums" id="valVaultTVL">$14,850.40</div>
+        <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between font-mono">
+          <span>◎ 48.50 SOL</span>
+          <span class="text-slate-600">•</span>
+          <span>$3,500.00 USDC</span>
+        </div>
+      </div>
+
+      <!-- Daily Spending Velocity -->
+      <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium mb-3">
+          <span>Daily Spending Drawdown</span>
+          <span class="text-slate-400 font-mono text-xs tabular-nums" id="valDailySpentRatio">$420 / $2,500</span>
+        </div>
+        <div class="my-auto py-1">
+          <div class="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
+            <div id="progressDailyCap" class="bg-sky-500 h-2 rounded-full transition-all duration-500" style="width: 16.8%"></div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between font-mono">
+          <span>Velocity: 16.8%</span>
+          <span class="text-emerald-400">Normal Range</span>
+        </div>
+      </div>
+
+      <!-- Max Single Tx Cap (Fixed Margin & Badge Spacing) -->
+      <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium mb-3 gap-2">
+          <span class="truncate">Max Single Tx Cap</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium text-sky-400 bg-sky-950/80 border border-sky-800/60 whitespace-nowrap shrink-0">Guardrail Hard Cap</span>
+        </div>
+        <div class="text-2xl font-bold text-white tracking-tight tabular-nums" id="valMaxSingleTx">$1,000.00</div>
+        <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between font-mono">
+          <span>Slippage Limit</span>
+          <span class="text-slate-200">0.50% Max</span>
+        </div>
+      </div>
+
+      <!-- MultiHopper Routing Engine -->
+      <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium mb-3">
+          <span>MultiHopper Router</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 whitespace-nowrap">TRM Verified</span>
+        </div>
+        <div class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <span>Active</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/80 font-normal">Non-Custodial</span>
+        </div>
+        <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between font-mono">
+          <span>Cumulative Vol</span>
+          <span class="text-slate-200">$8,450.00</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TABS CONTROLLER -->
+    <div class="flex border-b border-slate-800/80 space-x-2">
+      <button class="tab-btn active px-4 py-2.5 text-xs font-semibold border-b-2 border-sky-400 text-sky-400 flex items-center gap-2 transition" data-tab="tab-treasury">
+        <i data-lucide="wallet-cards" class="w-4 h-4"></i>
+        <span>Treasury & Balances</span>
+      </button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition" data-tab="tab-routing">
+        <i data-lucide="git-fork" class="w-4 h-4"></i>
+        <span>MultiHopper Routing</span>
+      </button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition" data-tab="tab-guardrails">
+        <i data-lucide="sliders" class="w-4 h-4"></i>
+        <span>Risk Guardrails & Mandates</span>
+      </button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition" data-tab="tab-terminal">
+        <i data-lucide="terminal" class="w-4 h-4"></i>
+        <span>Execution Audit Trail</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: TREASURY & ASSET BALANCES (Balanced Grid & Zero Dead Space) -->
+    <div id="tab-treasury" class="tab-pane active flex flex-col gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        
+        <!-- Asset Table & Liquidity Distribution (Balanced) -->
+        <div class="lg:col-span-2 fintech-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Vault Asset Inventory</h3>
+              <span class="text-[11px] text-slate-400 font-mono">Real-time RPC • 24h PnL</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="text-slate-400 border-b border-slate-800 font-mono text-[11px]">
+                  <tr>
+                    <th class="pb-2.5 font-medium">Asset</th>
+                    <th class="pb-2.5 font-medium text-right">Holdings</th>
+                    <th class="pb-2.5 font-medium text-right">Price</th>
+                    <th class="pb-2.5 font-medium text-right">Value (USD)</th>
+                    <th class="pb-2.5 font-medium text-right">24h Change</th>
+                  </tr>
+                </thead>
+                <tbody id="assetsTableBody" class="divide-y divide-slate-800/60 font-mono">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Balanced Treasury Breakdown Bar (Impeccable Polish) -->
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+              <span class="text-slate-300 font-medium">Portfolio Allocation Ratio</span>
+              <span class="text-slate-400 text-[11px]">SOL 64.8% • USDC 23.6% • JUP 9.4% • PYTH 2.2%</span>
+            </div>
+            
+            <!-- Stacked Allocation Bar -->
+            <div class="w-full h-2 rounded-full overflow-hidden flex bg-slate-800 gap-0.5">
+              <div class="bg-indigo-500 h-full" style="width: 64.8%" title="SOL: 64.8%"></div>
+              <div class="bg-emerald-500 h-full" style="width: 23.6%" title="USDC: 23.6%"></div>
+              <div class="bg-sky-400 h-full" style="width: 9.4%" title="JUP: 9.4%"></div>
+              <div class="bg-amber-400 h-full" style="width: 2.2%" title="PYTH: 2.2%"></div>
+            </div>
+
+            <!-- Health & Runway Metrics -->
+            <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/50 text-[11px] font-mono text-slate-400">
+              <div>
+                <span class="text-slate-500 block">Reserve Backing</span>
+                <span class="text-emerald-400 font-semibold">100% Fully Liquid</span>
+              </div>
+              <div class="text-center">
+                <span class="text-slate-500 block">Est. Runway</span>
+                <span class="text-slate-200 font-semibold">35.3 Days @ Max Cap</span>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-500 block">Oracle Status</span>
+                <span class="text-sky-400 font-semibold">Pyth Live (Sub-sec)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Autonomous Mandates Summary -->
+        <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Autonomous Mandates</h3>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-indicator"></span>
+            </div>
+            
+            <div class="space-y-3" id="mandatesListContainer">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>Runtime Execution Mandate:</span>
+            <span class="font-mono text-sky-400 font-medium">Non-Custodial MultiHopper</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: MULTIHOPPER PROGRAMMABLE ROUTING -->
+    <div id="tab-routing" class="tab-pane hidden flex flex-col gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        
+        <!-- Interactive Route Dispatcher Form -->
+        <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">MultiHopper Dispatcher</h3>
+                <p class="text-[11px] text-slate-400">Program autonomous multi-destination routes</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-800/60 font-mono">V2 SDK</span>
+            </div>
+
+            <form id="formDispatchRoute" class="space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Source Asset</label>
+                <select id="selRouteToken" class="w-full bg-[#070a12] border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono">
+                  <option value="USDC">USDC (USD Coin)</option>
+                  <option value="SOL">SOL (Solana)</option>
+                  <option value="JUP">JUP (Jupiter)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Transfer Amount</label>
+                <div class="relative">
+                  <input type="number" id="inpRouteAmount" value="300" min="10" max="1000" class="w-full bg-[#070a12] border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-sky-500 tabular-nums">
+                  <span class="absolute right-3 top-2 text-[11px] text-slate-500 font-mono">Max: $1,000</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Destination Sub-Vault</label>
+                <select id="selDestinationVault" class="w-full bg-[#070a12] border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono">
+                  <option value="Operational Gas Vault (Agent-2)">Operational Gas Vault (Agent-2)</option>
+                  <option value="Marketplace Settlement Vault">Marketplace Settlement Vault</option>
+                  <option value="Cold Treasury Reserve">Cold Treasury Reserve</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">MultiHopper Route Privacy / Hops</label>
+                <select id="selRouteHops" class="w-full bg-[#070a12] border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500 font-mono">
+                  <option value="2">2 Hops (Direct Contract Route, 15s delay)</option>
+                  <option value="3" selected>3 Hops (Stealth Non-Custodial Relay, 30s delay)</option>
+                  <option value="4">4 Hops (High Privacy Distribution, 60s delay)</option>
+                </select>
+              </div>
+
+              <div class="p-3 bg-[#070a12]/80 border border-slate-800/80 rounded-lg text-xs space-y-1.5 font-mono">
+                <div class="flex justify-between text-slate-400">
+                  <span>TRM Compliance Check:</span>
+                  <span class="text-emerald-400 font-semibold">PASS (Zero AML Risk)</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>MultiHopper Fee (0.25%):</span>
+                  <span id="txtProtocolFee" class="text-slate-200 tabular-nums">$0.75 USDC</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Estimated Solana Gas:</span>
+                  <span id="txtGasFee" class="text-slate-200 tabular-nums">~0.00075 SOL</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <button type="button" id="btnSimulateRoute" class="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+                  Simulate Path
+                </button>
+                <button type="button" id="btnExecuteRoute" class="w-full py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition shadow-md shadow-sky-950/40">
+                  Execute Route
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="text-[11px] text-slate-500 mt-4">
+            Protected by OOBE Programmable Guardrails. Any transfer exceeding daily velocity limit is automatically rejected.
+          </div>
+        </div>
+
+        <!-- Route Visualization Canvas -->
+        <div class="lg:col-span-2 fintech-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Live Route Architecture</h3>
+              <span class="text-[11px] text-slate-400 font-mono">MultiHopper Verified Contract</span>
+            </div>
+
+            <!-- Route Stepper Graphic -->
+            <div class="relative py-6 px-4 bg-[#070a12]/80 border border-slate-800/80 rounded-xl my-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative z-10">
+                
+                <!-- Hop 1 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-lg bg-[#0d121f] border border-slate-800/80" id="stepHop1">
+                  <div class="w-8 h-8 rounded-full bg-sky-950 text-sky-400 border border-sky-800 flex items-center justify-center font-bold text-xs mb-2">1</div>
+                  <div class="text-xs font-bold text-white">Agent Master Vault</div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-1">Unbundle & Authorize</div>
+                  <div class="text-[10px] text-emerald-400 mt-1 font-mono" id="hopStatus1">Status: Ready</div>
+                </div>
+
+                <!-- Hop 2 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-lg bg-[#0d121f] border border-slate-800/80" id="stepHop2">
+                  <div class="w-8 h-8 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center justify-center font-bold text-xs mb-2">2</div>
+                  <div class="text-xs font-bold text-white">MultiHopper Protocol</div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-1">TRM Screening & Route</div>
+                  <div class="text-[10px] text-slate-500 mt-1 font-mono" id="hopStatus2">Pending Dispatch</div>
+                </div>
+
+                <!-- Hop 3 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-lg bg-[#0d121f] border border-slate-800/80" id="stepHop3">
+                  <div class="w-8 h-8 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center justify-center font-bold text-xs mb-2">3</div>
+                  <div class="text-xs font-bold text-white">Target Sub-Agent</div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-1">Settlement Completed</div>
+                  <div class="text-[10px] text-slate-500 mt-1 font-mono" id="hopStatus3">Pending Dispatch</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Route Terminal Feed -->
+            <div class="bg-black/90 rounded-lg p-3 font-mono text-[11px] border border-slate-800/80 text-slate-300 h-44 overflow-y-auto" id="routeConsoleOutput">
+              <div class="text-slate-500">// MultiHopper Route Simulation Console v2.4</div>
+              <div class="text-slate-400">> System initialized. Waiting for simulation or dispatch mandate...</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-800/80">
+            <span>Solana Block Height: <span class="font-mono text-slate-200">304,892,410</span></span>
+            <span>Latency: <span class="font-mono text-emerald-400">42ms</span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: RISK GUARDRAILS & MANDATES -->
+    <div id="tab-guardrails" class="tab-pane hidden flex flex-col gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        
+        <!-- Guardrail Configuration Panel -->
+        <div class="fintech-card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">OOBE Programmable Guardrails</h3>
+              <p class="text-[11px] text-slate-400">Hard rules enforced at runtime before transaction signing</p>
+            </div>
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+
+          <form id="formGuardrails" class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-mono">
+                <span class="text-slate-300 font-medium">Daily Max Spending Limit ($ USD)</span>
+                <span id="lblDailyCap" class="text-sky-400 font-semibold tabular-nums">$2,500</span>
+              </div>
+              <input type="range" id="rngDailyCap" min="500" max="10000" step="250" value="2500" class="w-full accent-sky-500">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-mono">
+                <span class="text-slate-300 font-medium">Max Single Transaction Size ($ USD)</span>
+                <span id="lblMaxTx" class="text-sky-400 font-semibold tabular-nums">$1,000</span>
+              </div>
+              <input type="range" id="rngMaxTx" min="100" max="3000" step="100" value="1000" class="w-full accent-sky-500">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-mono">
+                <span class="text-slate-300 font-medium">Max Allowed Slippage</span>
+                <span id="lblSlippage" class="text-sky-400 font-semibold tabular-nums">0.50%</span>
+              </div>
+              <input type="range" id="rngSlippage" min="0.1" max="2.0" step="0.1" value="0.5" class="w-full accent-sky-500">
+            </div>
+
+            <div class="pt-2">
+              <label class="block text-xs font-medium text-slate-300 mb-2">Protocol Interaction Whitelist</label>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                <label class="flex items-center gap-2 p-2 rounded bg-[#070a12] border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                  <input type="checkbox" id="chkMultiHopper" checked class="accent-sky-500">
+                  <span>MultiHopper</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded bg-[#070a12] border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                  <input type="checkbox" id="chkJupiter" checked class="accent-sky-500">
+                  <span>Jupiter DEX</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded bg-[#070a12] border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                  <input type="checkbox" id="chkKamino" checked class="accent-sky-500">
+                  <span>Kamino Finance</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded bg-[#070a12] border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                  <input type="checkbox" id="chkRaydium" class="accent-sky-500">
+                  <span>Raydium</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition mt-3 shadow-md shadow-emerald-950/40">
+              Save Guardrail Policies
+            </button>
+          </form>
+        </div>
+
+        <!-- Security & Circuit Breaker Explainer -->
+        <div class="fintech-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-1 font-mono">Automated Risk Protections</h3>
+            <p class="text-xs text-slate-400 mb-4">How Solana Sentinel Agent guarantees capital preservation:</p>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-lg bg-[#070a12] border border-slate-800 flex items-start gap-3">
+                <i data-lucide="shield" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-white">Velocity Circuit Breakers</div>
+                  <div class="text-slate-400 mt-0.5 leading-relaxed">If the agent attempts to execute more than 5 rapid transactions within 60 seconds, the rate-limiter halts execution.</div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-[#070a12] border border-slate-800 flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-white">TRM Labs Anti-Financial Crime Filter</div>
+                  <div class="text-slate-400 mt-0.5 leading-relaxed">Every recipient address via MultiHopper is dynamically checked against sanction lists before signature broadcast.</div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-[#070a12] border border-slate-800 flex items-start gap-3">
+                <i data-lucide="key" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-white">Cold Treasury Recovery Vault</div>
+                  <div class="text-slate-400 mt-0.5 leading-relaxed">In case of anomaly, 100% of remaining liquid balances can be swept back to the master cold wallet with 1 click.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-amber-950/30 border border-amber-900/50 rounded-lg text-[11px] text-amber-300 mt-4 leading-relaxed font-mono">
+            Security Notice: Agent operates with scoped Session Keys. It cannot sign arbitrary contract upgrades or modify master wallet authority.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: REAL-TIME EXECUTION AUDIT TRAIL -->
+    <div id="tab-terminal" class="tab-pane hidden flex flex-col gap-6">
+      <div class="fintech-card rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">On-Chain Transaction Audit Trail</h3>
+            <p class="text-xs text-slate-400">Verifiable Solana transaction signatures executed by Sentinel Agent</p>
+          </div>
+          <button id="btnRefreshTxs" class="px-2.5 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="pb-3 font-medium">Signature</th>
+                <th class="pb-3 font-medium">Type</th>
+                <th class="pb-3 font-medium">Protocol</th>
+                <th class="pb-3 font-medium">Amount / Parameter</th>
+                <th class="pb-3 font-medium">Status</th>
+                <th class="pb-3 font-medium text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="txHistoryTableBody" class="divide-y divide-slate-800/60">
+              <!-- Injected via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-[#090e1a] px-4 lg:px-8 py-4 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400">Solana Sentinel Agent • Built for Superteam Earn</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-500">OOBE Protocol & MultiHopper Integration</span>
+      </div>
+      <div class="font-mono text-[11px] text-slate-400">
+        Status: <span class="text-emerald-400">100% Client-Side Verified</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: EMERGENCY FREEZE CONFIRMATION -->
+  <div id="modalFreeze" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#0d121f] border border-rose-900 rounded-xl p-6 max-w-md w-full shadow-2xl">
+      <div class="flex items-center gap-3 text-rose-400 mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        <h3 class="text-base font-bold text-white">Confirm Emergency Freeze?</h3>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        Activating the Circuit Breaker will immediately revoke the Agent's session authority, cancel all pending MultiHopper routes, and freeze outgoing transfers.
+      </p>
+      <div class="flex justify-end gap-2 text-xs font-semibold">
+        <button id="btnCancelFreeze" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Cancel</button>
+        <button id="btnConfirmFreeze" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition">Confirm Freeze</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Client Script -->
+  <script src="app.js"></script>
+</body>
+</html>
