@@ -1,0 +1,100 @@
+/* Custom Styles for Solana Sentinel Agent - Impeccable Craft Standard */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #070a12;
+  --bg-card: #0d121f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(56, 189, 248, 0.25);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99, 102, 241, 0.04), transparent 60%);
+  background-attachment: fixed;
+  letter-spacing: -0.011em;
+}
+
+code, .font-mono, .tabular-nums {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+/* Card Depth and Micro-lighting */
+.fintech-card {
+  background-color: #0d121f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fintech-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Tab button active state */
+.tab-btn.active {
+  border-bottom-color: #38bdf8 !important;
+  color: #38bdf8 !important;
+}
+
+/* Button micro-interactions */
+button {
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active {
+  transform: scale(0.985);
+}
+
+/* Range input styling */
+input[type="range"] {
+  height: 5px;
+  border-radius: 5px;
+  background: #1e293b;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #38bdf8;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  border: 2px solid #0d121f;
+}
+
+/* Status indicator pulse */
+@keyframes refinedPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.92); }
+}
+
+.live-indicator {
+  animation: refinedPulse 2.4s ease-in-out infinite;
+}
