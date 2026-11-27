@@ -1,8 +1,9 @@
 /* Solana Sentinel Agent - Senior Fintech & Editorial Theme (Unslop + Impeccable Standard) */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   --bg-main: #09090b;
+  --bg-sidebar: #0c0c0e;
   --bg-card: #111113;
   --bg-card-subtle: #141417;
   --border-hairline: rgba(255, 255, 255, 0.08);
@@ -10,13 +11,16 @@
   --accent-primary: #10b981; /* Emerald for verified solvency & execution */
 }
 
-body {
+/* Enforce 100% full screen dark canvas with no white gaps */
+html, body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-main);
   color: #f4f4f5;
   letter-spacing: -0.012em;
   margin: 0;
   padding: 0;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 code, .font-mono, .tabular-nums {
@@ -36,6 +40,18 @@ code, .font-mono, .tabular-nums {
   border-color: var(--border-active);
 }
 
+/* Active Navigation Module Pill / Button Styling */
+.active-module-nav {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.active-module-nav i {
+  color: #10b981 !important;
+}
+
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
@@ -53,6 +69,14 @@ code, .font-mono, .tabular-nums {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Button micro-interactions */

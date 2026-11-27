@@ -517,6 +517,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 20000);
 
+  // Modular Navigation Logic (Desktop Sidebar + Mobile Bar)
+  function initModuleNavigation() {
+    const navButtons = document.querySelectorAll('.nav-module-btn');
+    const views = document.querySelectorAll('.module-view');
+    const workspaceMain = document.getElementById('workspaceMain');
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetViewId = btn.getAttribute('data-view');
+        if (!targetViewId) return;
+
+        // Hide all views
+        views.forEach(v => v.classList.add('hidden'));
+
+        // Show target view
+        const targetEl = document.getElementById(targetViewId);
+        if (targetEl) {
+          targetEl.classList.remove('hidden');
+        }
+
+        // Scroll workspace to top
+        if (workspaceMain) workspaceMain.scrollTop = 0;
+
+        // Update button states across desktop sidebar and mobile bar
+        navButtons.forEach(b => {
+          if (b.getAttribute('data-view') === targetViewId) {
+            b.classList.add('active-module-nav');
+            b.classList.remove('text-zinc-400', 'hover:bg-zinc-800/40');
+            const icon = b.querySelector('i');
+            if (icon) icon.classList.add('text-emerald-400');
+          } else {
+            b.classList.remove('active-module-nav');
+            b.classList.add('text-zinc-400');
+            const icon = b.querySelector('i');
+            if (icon) icon.classList.remove('text-emerald-400');
+          }
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      });
+    });
+  }
+
   // Initial load
+  initModuleNavigation();
   loadAgentStatus();
 });
