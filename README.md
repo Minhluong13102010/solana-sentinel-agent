@@ -1,5 +1,7 @@
 # Solana Sentinel Agent
 
+**Live Demo:** [https://solana-sentinel-agent.vercel.app](https://solana-sentinel-agent.vercel.app)
+
 An autonomous capital management and programmable risk guardrail dashboard for on-chain AI agents on Solana, featuring MultiHopper stealth routing and OOBE Protocol runtime compliance.
 
 ## Screenshots
