@@ -1,21 +1,22 @@
-/* Custom Styles for Solana Sentinel Agent - Impeccable Craft Standard */
+/* Solana Sentinel Agent - Senior Fintech & Editorial Theme (Unslop + Impeccable Standard) */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-main: #070a12;
-  --bg-card: #0d121f;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(56, 189, 248, 0.25);
+  --bg-main: #09090b;
+  --bg-card: #111113;
+  --bg-card-subtle: #141417;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(255, 255, 255, 0.16);
+  --accent-primary: #10b981; /* Emerald for verified solvency & execution */
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-main);
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.08), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99, 102, 241, 0.04), transparent 60%);
-  background-attachment: fixed;
-  letter-spacing: -0.011em;
+  color: #f4f4f5;
+  letter-spacing: -0.012em;
+  margin: 0;
+  padding: 0;
 }
 
 code, .font-mono, .tabular-nums {
@@ -23,18 +24,16 @@ code, .font-mono, .tabular-nums {
   font-feature-settings: "tnum" 1, "cv05" 1;
 }
 
-/* Card Depth and Micro-lighting */
+/* Card Depth: Pure Surface Steps & Hairlines (No Slop Glow) */
 .fintech-card {
-  background-color: #0d121f;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 4px 20px -2px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.15s ease-out;
 }
 
 .fintech-card:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: var(--border-active);
 }
 
 /* Custom Scrollbars */
@@ -44,38 +43,33 @@ code, .font-mono, .tabular-nums {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070a12;
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #27272a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-/* Tab button active state */
-.tab-btn.active {
-  border-bottom-color: #38bdf8 !important;
-  color: #38bdf8 !important;
+  background: #3f3f46;
 }
 
 /* Button micro-interactions */
 button {
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button:active {
   transform: scale(0.985);
 }
 
-/* Range input styling */
+/* Range input styling - Crisp, No Glow */
 input[type="range"] {
-  height: 5px;
-  border-radius: 5px;
-  background: #1e293b;
+  height: 4px;
+  border-radius: 2px;
+  background: #27272a;
+  outline: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -83,18 +77,23 @@ input[type="range"]::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #38bdf8;
+  background: #f4f4f5;
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
-  border: 2px solid #0d121f;
+  border: 1px solid #18181b;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  transition: background 0.15s ease;
 }
 
-/* Status indicator pulse */
-@keyframes refinedPulse {
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ffffff;
+}
+
+/* Clean status indicator pulse */
+@keyframes quietPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.92); }
+  50% { opacity: 0.4; transform: scale(0.92); }
 }
 
 .live-indicator {
-  animation: refinedPulse 2.4s ease-in-out infinite;
+  animation: quietPulse 2.4s ease-in-out infinite;
 }
